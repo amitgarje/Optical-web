@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Pancharatna Optics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-3" href="index.html">Pancharatna Optics</a>
+
+            <button class="navbar-toggler border-0 px-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="eyeglasses.html">Eyeglasses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sunglasses.html">Sunglasses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact-lenses.html">Contact Lenses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="computer-glasses.html">Computer Glasses</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger fw-bold" href="offers.html">Offers</a></li>
+                </ul>
+
+                <div class="nav-icons d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <div class="search-wrapper position-relative flex-grow-1 flex-lg-grow-0 d-md-flex"
+                        style="min-width: 200px;">
+                        <input type="text" id="nav-search-input"
+                            class="form-control form-control-sm rounded-pill px-3 py-2 border-primary-subtle"
+                            placeholder="Search brands, products...">
+                        <i
+                            class="fa-solid fa-magnifying-glass position-absolute top-50 end-0 translate-middle-y me-3 text-muted small"></i>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="login.html" id="login-icon" class="btn btn-outline-primary btn-sm rounded-pill px-3"
+                            title="Login">
+                            <i class="fa-regular fa-user me-1"></i> Login
+                        </a>
+
+                        <div id="user-display" class="dropdown d-none">
+                            <a href="#" class="nav-link dropdown-toggle small fw-bold text-primary"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-circle-user fs-5 align-middle me-1"></i> <span
+                                    class="user-email"></span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 rounded-3">
+                                <li><a class="dropdown-item py-2 small" href="favorites.html"><i
+                                            class="fa-solid fa-heart me-2 text-danger"></i> My Wishlist</a></li>
+                                <li><a class="dropdown-item py-2 small" href="cart.html"><i
+                                            class="fa-solid fa-cart-shopping me-2 text-primary"></i> My Cart</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item py-2 small text-danger" href="javascript:void(0)"
+                                        onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>
+                                        Logout</a></li>
+                            </ul>
+                        </div>
+
+                        <a href="favorites.html" class="nav-link px-2" title="Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>
+
+                        <a href="cart.html" class="nav-link px-2 position-relative" title="Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white"
+                                style="font-size: 0.6rem;">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="fw-bold mb-4">Shopping <span class="text-primary">Cart</span></h2>
+        <div class="row g-4">
+            <div class="col-lg-8" id="cartContainer">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4 rounded-4" id="orderSummary">
+                    <h5 class="fw-bold mb-3">Order Summary</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Delivery</span>
+                        <span class="text-success fw-bold">FREE</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold h5">Total</span>
+                        <span class="fw-bold h5 text-primary" id="finalTotal">₹0</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary w-100 rounded-pill fw-bold py-3 shadow-sm">Proceed to
+                        Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.loadCart) {
+                window.loadCart();
+            }
+        });
+    </script>
+</body>
+
+</html>

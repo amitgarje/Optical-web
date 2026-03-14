@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Pancharatna Optics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-bg {
+            background: linear-gradient(rgba(0, 53, 128, 0.8), rgba(0, 53, 128, 0.8)), url('https://images.unsplash.com/photo-1577803645773-f933d4140567?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body class="auth-bg">
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="max-width: 500px; width: 100%;">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <div class="text-center mb-4">
+                    <a href="index.html" class="h3 fw-bold text-primary text-decoration-none">Pancharatna Optics</a>
+                    <p class="text-muted small">Quality Eyewear, Just for You</p>
+                </div>
+                <ul class="nav nav-pills nav-fill mb-3" id="authTabs">
+                    <li class="nav-item">
+                        <button class="nav-link active fw-bold" data-bs-toggle="pill"
+                            data-bs-target="#customerTab">Customer</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#adminTab">Admin</button>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body p-4">
+                <div class="tab-content">
+                    <!-- Customer Login -->
+                    <div class="tab-pane fade show active" id="customerTab">
+                        <form id="customerForm">
+                            <div class="mb-3">
+                                <label class="small fw-bold mb-1">Email Address</label>
+                                <input type="email" class="form-control rounded-pill px-3" id="custEmail"
+                                    placeholder="name@example.com" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="small fw-bold mb-1">Password</label>
+                                <input type="password" class="form-control rounded-pill px-3" id="custPass"
+                                    placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold py-2 mb-3">Login as
+                                Customer</button>
+                        </form>
+                        <p class="text-center small text-muted mb-0">Don't have an account? <a href="register.html"
+                                class="text-primary fw-bold text-decoration-none">Register Now</a></p>
+                    </div>
+
+                    <!-- Admin Login -->
+                    <div class="tab-pane fade" id="adminTab">
+                        <form id="adminForm">
+                            <div class="mb-3">
+                                <label class="small fw-bold mb-1">Admin ID</label>
+                                <input type="email" class="form-control rounded-pill px-3" id="adminEmail"
+                                    placeholder="admin@pancharatna.com" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="small fw-bold mb-1">Admin Password</label>
+                                <input type="password" class="form-control rounded-pill px-3" id="adminPass"
+                                    placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill fw-bold py-2">Login as
+                                Admin</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('customerForm').onsubmit = (e) => {
+            e.preventDefault();
+            const email = document.getElementById('custEmail').value;
+            localStorage.setItem('user', email);
+            window.location.href = 'index.html';
+        };
+
+        document.getElementById('adminForm').onsubmit = (e) => {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            localStorage.setItem('user', email);
+            localStorage.setItem('isAdmin', 'true');
+            window.location.href = 'admin-dashboard.html';
+        };
+    </script>
+</body>
+
+</html>

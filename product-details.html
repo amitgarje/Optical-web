@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Pancharatna Optics</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Animate.css for alerts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+</head>
+
+<body class="bg-light">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-3" href="index.html">Pancharatna Optics</a>
+            <div class="nav-icons d-flex align-items-center">
+                <a href="checkout.html" class="nav-link px-2 position-relative">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count"
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="eyeglasses.html" class="text-decoration-none"><i
+                            class="fa-solid fa-arrow-left me-1"></i> Back to Products</a></li>
+            </ol>
+        </nav>
+
+        <div class="row bg-white rounded shadow-sm overflow-hidden mt-4">
+            <div class="col-md-6 p-0 bg-light d-flex align-items-center justify-content-center product-main-image"
+                style="min-height: 400px;">
+                <img id="productImage" src="" alt="" class="img-fluid p-5">
+            </div>
+            <div class="col-md-6 p-5">
+                <p id="p-brand" class="text-primary fw-bold text-uppercase mb-1"></p>
+                <h1 id="p-name" class="fw-bold mb-3"></h1>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="text-warning me-2"><i class="fa-solid fa-star"></i> <span id="p-rating"
+                            class="text-dark fw-bold"></span>/5.0</div>
+                    <span class="text-muted small">(120+ reviews)</span>
+                </div>
+                <h2 id="p-price" class="fw-bold text-primary mb-4"></h2>
+
+                <p id="p-desc" class="text-muted mb-4"></p>
+
+                <div class="table-responsive mb-4">
+                    <table class="table table-sm table-borderless">
+                        <tr>
+                            <td class="fw-bold text-muted" width="120">Category:</td>
+                            <td id="p-category"></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Frame Type:</td>
+                            <td id="p-frame"></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Color:</td>
+                            <td>Gold / Black</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Gender:</td>
+                            <td>Unisex</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Stock:</td>
+                            <td><span class="badge bg-success">25 available</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="quantity-control d-flex border rounded overflow-hidden">
+                        <button class="btn btn-light px-3 py-2 border-end" onclick="adjustQty(-1)">-</button>
+                        <input type="number" id="qty" value="1" min="1" class="form-control border-0 text-center"
+                            style="width: 60px;">
+                        <button class="btn btn-light px-3 py-2 border-start" onclick="adjustQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <button id="addToCartBtn" class="btn btn-primary btn-lg w-100 py-3 fw-bold"
+                            onclick="handleAddToCart()">Add to
+                            Cart</button>
+                    </div>
+                    <div class="col-6">
+                        <button id="buyNowBtn" class="btn btn-outline-primary btn-lg w-100 py-3 fw-bold"
+                            onclick="handleBuyNow()">Buy
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Use products array from script.js
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+
+            let product;
+            if (productId) {
+                // Find by ID from URL
+                product = products.find(p => p.id == productId);
+            } else {
+                // Fallback to localStorage if no ID in URL
+                product = JSON.parse(localStorage.getItem('selectedProduct'));
+            }
+
+            if (!product) {
+                window.location.href = 'eyeglasses.html';
+                return;
+            }
+
+            // Display product data
+            document.getElementById('productImage').src = product.image;
+            document.getElementById('productImage').alt = product.name;
+            document.getElementById('p-brand').textContent = product.brand;
+            document.getElementById('p-name').textContent = product.name;
+            document.getElementById('p-rating').textContent = product.rating;
+            document.getElementById('p-price').textContent = `₹${product.price}`;
+            document.getElementById('p-category').textContent = product.category;
+            document.getElementById('p-frame').textContent = product.frame;
+            document.getElementById('p-desc').textContent = `${product.name} offers a perfect blend of style and durability. Crafted with premium materials and featuring high-quality lenses, these are designed for long-lasting comfort and exceptional vision.`;
+        });
+
+        function adjustQty(v) {
+            const input = document.getElementById('qty');
+            input.value = Math.max(1, parseInt(input.value) + v);
+        }
+
+        function handleAddToCart() {
+            const qty = parseInt(document.getElementById('qty').value);
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+            const product = products.find(p => p.id == productId) || JSON.parse(localStorage.getItem('selectedProduct'));
+
+            if (typeof addToCart === 'function' && product) {
+                addToCart(product, qty);
+            }
+        }
+
+        function handleBuyNow() {
+            const qty = parseInt(document.getElementById('qty').value);
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+            const product = products.find(p => p.id == productId) || JSON.parse(localStorage.getItem('selectedProduct'));
+
+            if (typeof buyNow === 'function' && product) {
+                buyNow(product, qty);
+            }
+        }
+    </script>
+</body>
+
+</html>

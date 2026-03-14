@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Pancharatna Optics</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- Simple Navbar -->
+    <nav class="navbar navbar-light bg-white mb-5 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-3" href="index.html">Pancharatna Optics</a>
+            <span class="text-muted fw-bold"><i class="fa-solid fa-lock me-2"></i>Secure Checkout</span>
+        </div>
+    </nav>
+
+    <div class="container mb-5" id="checkout-main">
+        <div class="row g-5">
+            <!-- Left Side Form -->
+            <div class="col-lg-8">
+                <div class="bg-white p-4 p-md-5 rounded shadow-sm border">
+                    <h4 class="fw-bold mb-4">Delivery Address</h4>
+                    <form id="addressForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">House No / Flat</label>
+                                <input type="text" class="form-control p-3" placeholder="e.g. A-101" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Street / Locality</label>
+                                <input type="text" class="form-control p-3" placeholder="e.g. MG Road" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Area</label>
+                                <input type="text" class="form-control p-3" placeholder="e.g. Camp Area" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">City</label>
+                                <input type="text" class="form-control p-3" placeholder="e.g. Pune" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">State</label>
+                                <input type="text" class="form-control p-3" placeholder="Maharashtra" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Pincode</label>
+                                <input type="text" class="form-control p-3" placeholder="411001" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Country</label>
+                                <input type="text" class="form-control p-3" value="India" readonly>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Address Type</label>
+                                <select class="form-select p-3">
+                                    <option>Home (9am - 9pm)</option>
+                                    <option>Work (10am - 6pm)</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <h4 class="fw-bold mb-4">Payment Method</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="form-check p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="payment" id="upi" checked>
+                                    <label class="form-check-label fw-bold" for="upi"><i
+                                            class="fa-solid fa-qrcode me-2"></i> UPI</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="payment" id="card">
+                                    <label class="form-check-label fw-bold" for="card"><i
+                                            class="fa-solid fa-credit-card me-2"></i> Card</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="payment" id="cod">
+                                    <label class="form-check-label fw-bold" for="cod"><i
+                                            class="fa-solid fa-hand-holding-dollar me-2"></i> COD</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side Summary -->
+            <div class="col-lg-4">
+                <div class="bg-white p-4 rounded shadow-sm border sticky-top" style="top: 100px;">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    <div id="summary-items" class="mb-4">
+                        <!-- Items will be injected here -->
+                    </div>
+
+                    <div class="coupon-section mb-4">
+                        <label class="form-label small fw-bold">Have a Coupon?</label>
+                        <div class="input-group">
+                            <input type="text" id="coupon-input" class="form-control" placeholder="Enter code">
+                            <button class="btn btn-dark fw-bold px-3" onclick="applyCoupon()">Apply</button>
+                        </div>
+                        <div id="coupon-msg" class="small mt-2"></div>
+                    </div>
+
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 d-none" id="discount-row">
+                        <span class="text-muted">Discount</span>
+                        <span id="discount-amount" class="text-success">-₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="h5 fw-bold mb-0">Total</span>
+                        <span class="h5 fw-bold mb-0 text-primary" id="final-total">₹0</span>
+                    </div>
+                    <button class="btn btn-warning btn-lg w-100 py-3 fw-bold shadow-sm" onclick="placeOrder()">Place
+                        Order</button>
+                    <p class="text-center text-muted small mt-3">By placing your order, you agree to our Terms and
+                        Conditions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen (Hidden initially) -->
+    <div id="success-screen" class="container text-center py-5 d-none">
+        <div class="py-5">
+            <div class="success-icon mb-4">
+                <i class="fa-solid fa-circle-check text-success display-1"></i>
+            </div>
+            <h1 class="fw-bold mb-3">Payment Successful</h1>
+            <p class="lead text-muted mb-4">Your order has been placed successfully. Thank you for shopping with
+                Pancharatna Optics!</p>
+            <p class="text-muted small">Redirecting you to homepage in 3 seconds...</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.loadCheckout) {
+                window.loadCheckout();
+            }
+        });
+
+        const couponInput = document.getElementById('coupon-input');
+        const couponMsg = document.getElementById('coupon-msg');
+        const discountRow = document.getElementById('discount-row');
+        const discountAmountEl = document.getElementById('discount-amount');
+        const finalTotalEl = document.getElementById('final-total');
+
+        function applyCoupon() {
+            const subtotalEl = document.getElementById('subtotal');
+            const subtotal = parseInt(subtotalEl.textContent.replace('₹', '').replace(/,/g, ''));
+            const code = couponInput.value.trim().toUpperCase();
+            let discount = 0;
+            couponMsg.className = 'small mt-2';
+
+            if (code === 'WOMEN30') {
+                discount = subtotal * 0.3;
+                couponMsg.textContent = 'WOMEN30 Applied! 30% discount added.';
+                couponMsg.classList.add('text-success');
+            } else if (code === 'WEEKEND40') {
+                discount = subtotal * 0.4;
+                couponMsg.textContent = 'WEEKEND40 Applied! 40% discount added.';
+                couponMsg.classList.add('text-success');
+            } else if (code === 'VISION20') {
+                discount = subtotal * 0.2;
+                couponMsg.textContent = 'VISION20 Applied! 20% discount added.';
+                couponMsg.classList.add('text-success');
+            } else if (code !== '') {
+                couponMsg.textContent = 'Invalid coupon code.';
+                couponMsg.classList.add('text-danger');
+            }
+
+            if (discount > 0) {
+                discountRow.classList.remove('d-none');
+                discountAmountEl.textContent = `-₹${Math.round(discount).toLocaleString()}`;
+                const finalTotal = subtotal - discount;
+                finalTotalEl.textContent = `₹${Math.max(0, Math.round(finalTotal)).toLocaleString()}`;
+            } else {
+                discountRow.classList.add('d-none');
+                finalTotalEl.textContent = `₹${subtotal.toLocaleString()}`;
+            }
+        }
+
+        function placeOrder() {
+            const summaryCont = document.getElementById('summary-items');
+            if (summaryCont.children.length === 0 || summaryCont.textContent.includes('empty')) {
+                alert('Order summary is empty!');
+                return;
+            }
+
+            const form = document.getElementById('addressForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // UI feedback
+            document.getElementById('checkout-main').classList.add('d-none');
+            document.getElementById('success-screen').classList.remove('d-none');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Clear Specific checkout product and cart
+            localStorage.removeItem('checkoutProduct');
+            localStorage.removeItem('cart');
+
+            // Redirect
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

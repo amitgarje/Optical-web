@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancharatna Optics | Premium Eyewear Store</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 1. Top Info Bar -->
+    <div class="top-bar py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="top-bar-left text-white small">
+                <span class="me-3"><i class="fa-solid fa-phone me-1"></i> +91 98765 43210</span>
+                <span><i class="fa-solid fa-envelope me-1"></i> <a href="mailto:info@pancharatnaoptics.com"
+                        class="text-white text-decoration-none">info@pancharatnaoptics.com</a></span>
+            </div>
+            <div class="top-bar-right text-white small fw-bold">
+                <i class="fa-solid fa-truck-fast me-1"></i> FREE HOME TRY-ON AVAILABLE
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-3" href="#">Pancharatna Optics</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="eyeglasses.html">Eyeglasses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sunglasses.html">Sunglasses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact-lenses.html">Contact Lenses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="computer-glasses.html">Computer Glasses</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger fw-bold" href="offers.html">Offers</a></li>
+                </ul>
+                <div class="nav-icons d-flex align-items-center gap-2">
+                    <div class="search-container position-relative d-none d-lg-block">
+                        <input type="text" id="nav-search-input" class="form-control form-control-sm rounded-pill px-3"
+                            placeholder="Search brands, products..." style="width: 250px;">
+                        <i
+                            class="fa-solid fa-magnifying-glass position-absolute top-50 end-0 translate-middle-y me-3 text-muted small"></i>
+                    </div>
+                    <a href="login.html" id="login-icon" class="nav-link px-2" title="Login"><i
+                            class="fa-regular fa-user"></i></a>
+                    <div id="user-display" class="dropdown d-none">
+                        <a href="#" class="nav-link dropdown-toggle small fw-bold" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-circle-user text-primary"></i> <span class="user-email"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                            <li><a class="dropdown-item small" href="favorites.html"><i
+                                        class="fa-solid fa-heart me-2"></i> Wishlist</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item small text-danger" href="javascript:void(0)"
+                                    onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="favorites.html" class="nav-link px-2 d-none d-md-block" title="Wishlist"><i
+                            class="fa-regular fa-heart"></i></a>
+                    <a href="cart.html" class="nav-link px-2 position-relative" title="Cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-count"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. Hero Section -->
+    <section class="hero-section position-relative overflow-hidden bg-light py-5">
+        <div class="container h-100">
+            <div class="row align-items-center h-100">
+                <div class="col-lg-8 hero-content text-white">
+                    <span class="badge bg-primary px-3 py-2 mb-3 rounded-pill fw-bold">Buy 1 Get 1 Free</span>
+                    <h1 class="display-3 fw-bold mb-3">Stylish Eyewear for <span class="text-primary text-white">Every
+                            Look</span>
+                    </h1>
+                    <p class="lead mb-4">Discover premium frames and lenses crafted for comfort and style. Free home
+                        try-on available.</p>
+                    <div class="d-flex gap-3">
+                        <a href="eyeglasses.html"
+                            class="btn btn-primary btn-lg px-4 rounded-pill fw-bold shadow-sm text-white">Shop Now</a>
+                        <a href="sunglasses.html" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-bold">Explore
+                            Sunglasses</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5 Today's Special Offers -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h2 class="fw-bold fs-1">Today's <span class="text-primary">Special Offers</span></h2>
+                <p class="text-muted">Grab these exclusive deals before they're gone!</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="offer-card p-4 rounded-4 shadow-sm border-0 bg-primary text-white h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="window.location.href='offers.html'">
+                        <div>
+                            <span class="badge bg-white text-primary mb-3">Best Seller</span>
+                            <h3 class="fw-bold mb-2">Buy 1 Get 1 Free</h3>
+                            <p class="small mb-4">On all premium eyeglasses. Styles for everyone!</p>
+                        </div>
+                        <button class="btn btn-light rounded-pill fw-bold">Shop Offer</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="offer-card p-4 rounded-4 shadow-sm border-0 bg-danger text-white h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="window.location.href='offers.html'">
+                        <div>
+                            <span class="badge bg-white text-danger mb-3">Special Day</span>
+                            <h3 class="fw-bold mb-2">Women's Day Special</h3>
+                            <p class="small mb-4">Flat 30% OFF on all luxury frames. Treat yourself!</p>
+                        </div>
+                        <button class="btn btn-light rounded-pill fw-bold">View Offer</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="offer-card p-4 rounded-4 shadow-sm border-0 bg-dark text-white h-100 d-flex flex-column justify-content-between"
+                        style="cursor: pointer;" onclick="window.location.href='offers.html'">
+                        <div>
+                            <span class="badge bg-white text-dark mb-3">Weekend Sale</span>
+                            <h3 class="fw-bold mb-2">Weekend Sunglasses Sale</h3>
+                            <p class="small mb-4">Up to 40% OFF on latest sunglasses collection.</p>
+                        </div>
+                        <button class="btn btn-light rounded-pill fw-bold">Explore Deals</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Shop by Category Section -->
+<!-- 4. Shop by Category Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fs-1">Shop by Category</h2>
+            <p class="text-muted">Find the perfect eyewear for every occasion</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Eyeglasses -->
+            <div class="col-6 col-md-3">
+                <a href="eyeglasses.html" style="text-decoration:none; color:inherit;">
+                    <div class="category-card text-center p-4 border rounded shadow-sm hover-up">
+                        <div class="icon-box mb-3 mx-auto">
+                            <i class="fa-solid fa-glasses fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Eyeglasses</h5>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Sunglasses -->
+            <div class="col-6 col-md-3">
+                <a href="sunglasses.html" style="text-decoration:none; color:inherit;">
+                    <div class="category-card text-center p-4 border rounded shadow-sm hover-up">
+                        <div class="icon-box mb-3 mx-auto">
+                            <i class="fa-solid fa-sun fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Sunglasses</h5>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contact Lenses -->
+            <div class="col-6 col-md-3">
+                <a href="contact-lenses.html" style="text-decoration:none; color:inherit;">
+                    <div class="category-card text-center p-4 border rounded shadow-sm hover-up">
+                        <div class="icon-box mb-3 mx-auto">
+                            <i class="fa-solid fa-eye fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Contact Lenses</h5>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Computer Glasses -->
+            <div class="col-6 col-md-3">
+                <a href="computer-glasses.html" style="text-decoration:none; color:inherit;">
+                    <div class="category-card text-center p-4 border rounded shadow-sm hover-up">
+                        <div class="icon-box mb-3 mx-auto">
+                            <i class="fa-solid fa-laptop fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Computer Glasses</h5>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- 5. Shop by Frame Shape Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold fs-1">Shop by Frame Shape</h2>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-circle-notch fs-2 mb-2"></i>
+                        <p class="mb-0">Round</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-square fs-2 mb-2"></i>
+                        <p class="mb-0">Rectangle</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-border-all fs-2 mb-2"></i>
+                        <p class="mb-0">Square</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-plane-up fs-2 mb-2"></i>
+                        <p class="mb-0">Aviator</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-cat fs-2 mb-2"></i>
+                        <p class="mb-0">Cat Eye</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-road fs-2 mb-2"></i>
+                        <p class="mb-0">Wayfarer</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-shapes fs-2 mb-2"></i>
+                        <p class="mb-0">Geometric</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-1-5">
+                    <div class="shape-item p-3">
+                        <i class="fa-solid fa-maximize fs-2 mb-2"></i>
+                        <p class="mb-0">Oversized</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Featured Products Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="fw-bold fs-1 mb-0">Featured Products</h2>
+                    <p class="text-muted mb-0">Handpicked styles for you</p>
+                </div>
+                <a href="#" class="btn btn-outline-primary px-4">View All</a>
+            </div>
+            <div class="row g-4" id="productGrid">
+                <!-- Product cards will be injected by script or kept static -->
+                <!-- Static for now to show structure -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Newsletter Section -->
+    <section class="newsletter-section py-5 text-white">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-3">Get Exclusive Offers</h2>
+            <p class="mb-4">Subscribe to our newsletter for the latest deals and new arrivals.</p>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form class="d-flex gap-2">
+                        <input type="email" class="form-control form-control-lg" placeholder="Enter your email address">
+                        <button type="submit" class="btn btn-warning btn-lg px-4 fw-bold">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <h3 class="fw-bold text-primary mb-3">Pancharatna Optics</h3>
+                    <p class="text-muted pe-lg-5">Your trusted destination for premium eyewear. Stylish frames,
+                        precision lenses, and exceptional service since 1995.</p>
+                    <div class="social-links d-flex gap-3 mt-4">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Eyeglasses</a></li>
+                        <li><a href="#">Sunglasses</a></li>
+                        <li><a href="#">Contact Lenses</a></li>
+                        <li><a href="#">Computer Glasses</a></li>
+                        <li><a href="#">Offers</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <h5 class="fw-bold mb-3">Customer Service</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Enquiry</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <div class="contact-info d-flex flex-column gap-2 text-muted">
+                        <p class="mb-0"><i class="fa-solid fa-location-dot me-2 text-primary"></i> 123 MG Road, Camp
+                            Area, Pune, Maharashtra 411001</p>
+                        <p class="mb-0"><i class="fa-solid fa-phone me-2 text-primary"></i> +91 98765 43210</p>
+                        <p class="mb-0"><i class="fa-solid fa-envelope me-2 text-primary"></i>
+                            info@pancharatnaoptics.com</p>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center text-muted small mt-4">
+                © 2026 Pancharatna Optics. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
